@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from 'reac
 import { icons } from '../../constants/icons';
 import { fetchMovieDetails } from '../../services/api';
 import useFetch from '../../services/useFetch';
-import { saveMovies } from '../../services/appwrite';
+import { getSavedMovies, saveMovies } from '../../services/appwrite';
 
 const MovieInfo = ({label,value})=>(
   <View className="flex-col items-start justify-center mt-5">
@@ -16,6 +16,8 @@ export default function MovieDetails() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const { data: movie, loading } = useFetch(() => fetchMovieDetails(id));
+  const {data:savedMovies,loading:savedMoviesLoading} = useFetch(()=>getSavedMovies());
+
 
   const handleSaveMovie = async (movie) => {
     try{
@@ -25,6 +27,8 @@ export default function MovieDetails() {
       console.error("Error saving movie:", error);
     }
   }
+
+  const isMovieSaved = savedMovies?.some(savedMovie => savedMovie.movie_id === movie?.id);
 
   if (loading || !movie) {
     return (
@@ -65,11 +69,19 @@ export default function MovieDetails() {
             </Text>
           </View>
 
-          <TouchableOpacity onPress={()=>handleSaveMovie(movie)}>
-            <View className="flex-row items-center bg-dark-100 px-2 py-2 rounded-md gap-x-2 mt-2">
-               <Image source={icons.save} className="size-5" tintColor="#ffffff" />
-            </View>
-          </TouchableOpacity>
+          {isMovieSaved?
+            <TouchableOpacity>
+              <View className="flex-row items-center bg-dark-100 px-2 py-2 rounded-md gap-x-2 mt-2">
+                <Image source={icons.saved} className="size-5" />
+              </View>
+            </TouchableOpacity>
+          :
+            <TouchableOpacity onPress={()=>handleSaveMovie(movie)}>
+              <View className="flex-row items-center bg-dark-100 px-2 py-2 rounded-md gap-x-2 mt-2">
+                <Image source={icons.save} className="size-5" tintColor="#ffffff" />
+              </View>
+            </TouchableOpacity>   
+          }
 
           <MovieInfo label="Overview" value={movie?.overview} />
 

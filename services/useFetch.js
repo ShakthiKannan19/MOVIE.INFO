@@ -20,6 +20,7 @@ const useFetch = (fetchFunction,autoFetch = true) =>{
         }
     }
 
+    
     const reset = () => {
         setData(null);
         setError(null);
