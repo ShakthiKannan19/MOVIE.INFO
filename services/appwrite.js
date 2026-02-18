@@ -95,7 +95,6 @@ export const saveMovies = async (movie) =>{
 export const getSavedMovies = async () =>{
     try{
         const result = await database.listDocuments(DATABASE_ID,COLLECTION_ID_SAVED_MOVIES)
-        console.log("for app",result);
         return result.documents;
     }
     catch(error){

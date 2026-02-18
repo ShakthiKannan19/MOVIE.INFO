@@ -52,7 +52,7 @@ const Saved = () => {
       {!loading && !error &&
         <FlatList
           data={savedMovies}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.$id}
           numColumns={3}
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 10 }}
           renderItem={({ item, index }) => (
